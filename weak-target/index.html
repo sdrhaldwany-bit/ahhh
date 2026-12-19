@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>WEAK TARGET — مختبر الضغط</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2a;--line:#26364d;--muted:#91a2b8;--text:#edf4ff;--cyan:#55e6c1;--red:#ff667a;--amber:#ffc36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17304b 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}.wrap{max-width:1120px;margin:auto;padding:24px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:38px}.brand{font-size:20px;font-weight:950;letter-spacing:2px}.brand b{color:var(--cyan)}.mode{font-size:12px;color:var(--amber);border:1px solid #72552e;padding:8px 12px;border-radius:30px}
+.hero{text-align:center;margin:0 auto 30px;max-width:760px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(32px,6vw,55px);margin:12px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.9;margin:0}
+.notice{background:#33281966;border:1px solid #70542d;color:#f2d6a5;padding:13px 15px;border-radius:13px;font-size:13px;line-height:1.8;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:29px;margin-top:8px;direction:ltr;text-align:right}.metric em{font-style:normal;color:var(--muted);font-size:11px}
+.main{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}.card h2{font-size:15px;margin:0 0 17px;color:var(--cyan)}.controls label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:16px 0 9px}.controls input[type=range]{width:100%;accent-color:var(--cyan)}.buttons{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}button{border:0;border-radius:11px;padding:12px 18px;font-weight:850;cursor:pointer;min-height:44px}.primary{background:var(--cyan);color:#07131a}.secondary{background:#26364d;color:var(--text)}button:disabled{opacity:.5;cursor:not-allowed}
+.status{display:flex;align-items:center;gap:9px;color:var(--cyan);font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px currentColor}.status.down{color:var(--red)}.status.down .dot{background:var(--red)}
+.chart{height:160px;display:flex;align-items:end;gap:5px;padding:12px 0 0;border-bottom:1px solid var(--line)}.bar{flex:1;min-width:3px;border-radius:5px 5px 0 0;background:linear-gradient(0deg,#2d8c80,var(--cyan));height:2%;transition:height .3s}.bar.hot{background:linear-gradient(0deg,#a74454,var(--red))}
+.log{max-height:235px;overflow:auto}.logrow{font-size:12px;color:var(--muted);padding:9px 0;border-bottom:1px solid #ffffff10;display:flex;justify-content:space-between;gap:10px}.logrow b{color:var(--text);font-weight:650}.foot{color:#75869f;text-align:center;font-size:12px;line-height:1.9;margin-top:25px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main{grid-template-columns:1fr}}@media(max-width:420px){.wrap{padding:18px 12px 40px}.metric strong{font-size:24px}}
+</style></head>
+<body><main class="wrap">
+<header><div class="brand">WEAK <b>TARGET</b></div><div class="mode">● وضع المحاكاة المعزولة</div></header>
+<section class="hero"><div class="eyebrow">CYBERSECURITY TRAINING LAB</div><h1>مختبر <span>تحمّل الضغط</span></h1><p>راقب كيف تتغير مؤشرات خدمة افتراضية عند زيادة الحمل. جميع الأرقام والأحداث مولّدة محلياً داخل الصفحة ولا يتم إرسال أي طلبات إلى خادم خارجي.</p></section>
+<div class="notice">تنبيه: هذه محاكاة تعليمية مرئية وليست هجوماً حقيقياً. لا يوجد اتصال بهدف خارجي، ولا يتم توليد حركة مرور شبكية أو إرسال طلبات HTTP.</div>
+<section class="grid">
+<div class="card metric"><small>الطلبات الافتراضية / ثانية</small><strong id="rps">0</strong><em>محاكاة فقط</em></div>
+<div class="card metric"><small>زمن الاستجابة الافتراضي</small><strong id="latency">24 ms</strong><em>مؤشر اصطناعي</em></div>
+<div class="card metric"><small>نسبة التوفر الافتراضية</small><strong id="uptime">100%</strong><em>حالة الخدمة المحاكية</em></div>
+<div class="card metric"><small>الأحداث المسجلة</small><strong id="events">0</strong><em>في هذه الجلسة</em></div>
+</section>
+<section class="main">
+<article class="card controls"><h2>التحكم في سيناريو الحمل</h2><div class="status" id="status"><span class="dot"></span><b>الخدمة الافتراضية تعمل</b></div>
+<label for="load"><span>شدة الحمل الافتراضي</span><b id="loadLabel">20%</b></label><input id="load" type="range" min="0" max="100" value="20">
+<label for="capacity"><span>سعة الخدمة الافتراضية</span><b id="capacityLabel">65%</b></label><input id="capacity" type="range" min="20" max="100" value="65">
+<div class="buttons"><button class="primary" id="start">بدء المحاكاة</button><button class="secondary" id="pause" disabled>إيقاف مؤقت</button><button class="secondary" id="reset">إعادة ضبط</button></div></article>
+<article class="card"><h2>مؤشر الحمل عبر الزمن</h2><div class="chart" id="chart" aria-label="رسم بياني للحمل الافتراضي"></div><div class="logrow"><span>الحمل الحالي</span><b id="loadNow">20%</b></div><div class="logrow"><span>عتبة التشبع</span><b id="threshold">65%</b></div></article>
+<article class="card"><h2>سجل الأحداث</h2><div class="log" id="log"><div class="logrow"><span>جاهز</span><b>تم تهيئة المختبر</b></div></div></article>
+<article class="card"><h2>مفاهيم أمنية للتعلّم</h2><div class="logrow"><span>Rate limiting</span><b>تنظيم معدل الطلبات</b></div><div class="logrow"><span>Load shedding</span><b>تخفيف الحمل عند التشبع</b></div><div class="logrow"><span>Monitoring</span><b>مراقبة المؤشرات والتنبيه</b></div><div class="logrow"><span>Recovery</span><b>التعافي بعد زوال الضغط</b></div></article>
+</section>
+<footer class="foot">WEAK TARGET · SAFE LOCAL SIMULATOR<br>كل القياسات اصطناعية ومحصورة في متصفحك. لا تختبر أنظمة لا تملك تصريحاً صريحاً لاختبارها.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let running=false,tick=null,history=Array(32).fill(0),count=0,elapsed=0;
+function log(msg){const row=document.createElement('div');row.className='logrow';const a=document.createElement('span'),b=document.createElement('b');a.textContent=new Date().toLocaleTimeString('ar');b.textContent=msg;row.append(a,b);$('log').prepend(row);$('events').textContent=++count;}
+function paint(){const load=+$('load').value,cap=+$('capacity').value;$('loadLabel').textContent=load+'%';$('capacityLabel').textContent=cap+'%';$('loadNow').textContent=load+'%';$('threshold').textContent=cap+'%';$('chart').innerHTML='';history.forEach(v=>{const bar=document.createElement('div');bar.className='bar'+(v>cap?' hot':'');bar.style.height=Math.max(2,v)+'%';$('chart').append(bar);});}
+function step(){const load=+$('load').value,cap=+$('capacity').value;elapsed++;const jitter=Math.round(Math.random()*7);const effective=Math.min(100,load+jitter);const latency=Math.round(24+effective*2.1+(effective>cap?(effective-cap)*8:0));const down=effective>=Math.min(98,cap+22);$('rps').textContent=Math.round(effective*37).toLocaleString('en-US');$('latency').textContent=latency+' ms';$('uptime').textContent=down?'0%':effective>cap?'97.2%':(100-effective*.025).toFixed(1)+'%';$('status').className='status'+(down?' down':'');$('status').innerHTML='<span class="dot"></span><b>'+(down?'الخدمة الافتراضية متوقفة':effective>cap?'الخدمة تحت ضغط مرتفع':'الخدمة الافتراضية تعمل')+'</b>';history.push(effective);history.shift();paint();if(elapsed%3===0)log(down?'محاكاة توقف الخدمة بسبب التشبع':effective>cap?'تحذير: الحمل تجاوز السعة':'تم تسجيل عينة حمل طبيعية');}
+$('load').addEventListener('input',paint);$('capacity').addEventListener('input',paint);
+$('start').onclick=()=>{if(running)return;running=true;$('start').disabled=true;$('pause').disabled=false;log('بدأ سيناريو الحمل الافتراضي');step();tick=setInterval(step,1000);};
+$('pause').onclick=()=>{running=false;clearInterval(tick);$('start').disabled=false;$('pause').disabled=true;log('تم إيقاف المحاكاة مؤقتاً');};
+$('reset').onclick=()=>{running=false;clearInterval(tick);$('load').value=20;$('capacity').value=65;history=Array(32).fill(0);elapsed=0;count=0;$('events').textContent='0';$('rps').textContent='0';$('latency').textContent='24 ms';$('uptime').textContent='100%';$('status').className='status';$('status').innerHTML='<span class="dot"></span><b>الخدمة الافتراضية تعمل</b>';$('log').innerHTML='';$('start').disabled=false;$('pause').disabled=true;paint();log('تمت إعادة ضبط المختبر');};
+paint();log('تم تهيئة المختبر بنجاح');
+</script></body></html>
