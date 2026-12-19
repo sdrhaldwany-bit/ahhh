@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><meta name="description" content="AHHH IP Lookup — تقرير معلومات الشبكات العامة لعناوين IP.">
+<title>AHHH IP LOOKUP</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#25334a;--muted:#91a2bb;--text:#eef4ff;--cyan:#55e6c1;--blue:#6c8cff;--bad:#ff7b86}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172c48 0,transparent 40%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+.wrap{max-width:1080px;margin:auto;padding:26px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:55px}.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand b{color:var(--cyan)}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:12px}
+.hero{text-align:center;max-width:760px;margin:0 auto 34px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.15;margin:13px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.9;margin:0}
+.search{max-width:760px;margin:28px auto 12px;padding:9px;display:flex;gap:8px;background:#111a2b;border:1px solid #2a3b55;border-radius:17px;box-shadow:0 18px 55px #0005}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);padding:13px;font-size:16px;direction:ltr;text-align:left}.search button{border:0;border-radius:12px;background:var(--cyan);color:#07131a;font-weight:900;padding:0 23px;min-height:48px;cursor:pointer}.search button:disabled{opacity:.6;cursor:wait}.hint{text-align:center;color:var(--muted);font-size:12px}
+#status{max-width:760px;margin:18px auto;color:var(--muted);text-align:center;min-height:25px}.error{color:var(--bad)!important}
+.results{display:none;margin-top:28px}.summary{background:linear-gradient(120deg,#14283a,#121b2c);border:1px solid #2b4358;border-radius:20px;padding:22px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.ip{font-size:clamp(25px,5vw,40px);font-weight:850;direction:ltr;text-align:right;overflow-wrap:anywhere}.sub{color:var(--muted);font-size:13px;margin-top:7px}.tag{color:var(--cyan);border:1px solid #31685e;border-radius:30px;padding:8px 12px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.card h2{font-size:15px;margin:0 0 16px;color:var(--cyan)}.item{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid #ffffff0d;font-size:13px}.item:last-child{border:0}.key{color:var(--muted)}.val{text-align:left;direction:ltr;overflow-wrap:anywhere;max-width:65%}.val.rtl{direction:rtl;text-align:left}.wide{grid-column:1/-1}.foot{color:#75869f;text-align:center;font-size:12px;line-height:1.8;margin-top:28px}
+@media(max-width:650px){.top{margin-bottom:40px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.search{gap:4px}.search button{padding:0 14px}.summary{padding:17px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">AHHH <b>IP LOOKUP</b></div><div class="pill">NETWORK INTELLIGENCE · PUBLIC DATA</div></header>
+<section class="hero"><div class="eyebrow">IP ADDRESS INTELLIGENCE</div><h1>اعرف معلومات <span>عنوان IP</span></h1><p>أدخل عنوان IPv4 أو IPv6 للحصول على تقرير منظم عن بيانات الشبكة العامة، الموقع التقريبي، مزود الخدمة، وبيانات التسجيل.</p></section>
+<form class="search" id="form"><input id="ip" aria-label="عنوان IP" placeholder="مثال: 1.1.1.1" autocomplete="off" spellcheck="false" required><button id="btn" type="submit">بحث عن IP ↗</button></form>
+<div class="hint">يدعم IPv4 وIPv6 · لا يحتاج إلى حساب أو مفتاح API</div><div id="status" role="status" aria-live="polite"></div>
+<section class="results" id="results">
+<div class="summary"><div><div class="ip" id="mainip">—</div><div class="sub" id="summaryline">—</div></div><div class="tag" id="type">PUBLIC IP</div></div>
+<div class="grid">
+<article class="card"><h2>الموقع الجغرافي التقريبي</h2><div id="geo"></div></article>
+<article class="card"><h2>الشبكة ومزود الخدمة</h2><div id="network"></div></article>
+<article class="card"><h2>بيانات التسجيل WHOIS / RDAP</h2><div id="rdap"></div></article>
+<article class="card"><h2>DNS والاسم العكسي</h2><div id="dns"></div></article>
+<article class="card wide"><h2>تفاصيل إضافية</h2><div id="extra"></div></article>
+</div></section>
+<footer class="foot">النتائج تعتمد على قواعد بيانات عامة وقد تكون غير مكتملة أو غير محدثة. الموقع الجغرافي تقريبي ولا يحدد منزل أو هوية مستخدم. لا ينفذ الموقع فحص منافذ أو محاولات دخول.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??'غير متوفر').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function rows(id,items){$(id).innerHTML=items.map(([k,v,rtl])=>'<div class="item"><span class="key">'+esc(k)+'</span><span class="val '+(rtl?'rtl':'')+'">'+esc(v||'غير متوفر')+'</span></div>').join('');}
+$('form').addEventListener('submit',async e=>{e.preventDefault();const ip=$('ip').value.trim();if(!ip)return;$('btn').disabled=true;$('btn').textContent='جارٍ البحث…';$('status').className='';$('status').textContent='جارٍ جمع المعلومات العامة…';$('results').style.display='none';
+try{const r=await fetch('/api/lookup/'+encodeURIComponent(ip));const data=await r.json();if(!r.ok)throw new Error(data.error||'تعذر إكمال البحث');const g=data.geo||{},n=data.network||{},d=data.rdap||{},dns=data.dns||{};
+$('mainip').textContent=data.ip;$('summaryline').textContent=[g.city,g.region,g.country].filter(Boolean).join(' · ')||'لم تتوفر بيانات الموقع';$('type').textContent=g.type||'IP ADDRESS';
+rows('geo',[['الدولة',g.country,true],['رمز الدولة',g.country_code],['المدينة',g.city,true],['المنطقة',g.region,true],['القارة',g.continent,true],['الإحداثيات',g.latitude&&g.longitude?g.latitude+', '+g.longitude:null],['المنطقة الزمنية',g.timezone,true]]);
+rows('network',[['مزود الخدمة ISP',g.connection?.isp,true],['المؤسسة',g.connection?.org,true],['ASN',g.connection?.asn],['اسم الشبكة',g.connection?.domain],['نوع الاتصال',g.connection?.type,true]]);
+rows('rdap',[['اسم الشبكة',d.name],['Handle',d.handle],['CIDR',d.cidr],['الجهة المسجلة',d.entities],['مصدر RDAP',d.rdap_url],['بيانات التسجيل','قد تختلف حسب السجل',true]]);
+rows('dns',[['Reverse DNS / PTR',dns.ptr],['اسم المضيف',dns.hostname],['ملاحظة','قد لا يتوفر سجل PTR',true]]);
+rows('extra',[['IP',data.ip],['نوع العنوان',g.type],['خط العرض',g.latitude],['خط الطول',g.longitude],['مصدر بيانات الموقع','ipwho.is'],['مصدر التسجيل','RDAP']]);
+$('results').style.display='block';$('status').textContent='اكتمل البحث. راجع ملاحظات دقة البيانات أسفل التقرير.';$('results').scrollIntoView({behavior:'smooth',block:'start'});
+}catch(err){$('status').className='error';$('status').textContent=err.message||'حدث خطأ أثناء البحث.';}finally{$('btn').disabled=false;$('btn').textContent='بحث عن IP ↗';}});
+</script></body></html>
